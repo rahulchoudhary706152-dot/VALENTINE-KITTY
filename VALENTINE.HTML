@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chocolate Dream Valentine ✨🍫💕</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #ffd1dc 0%, #d4a574 100%);
+            color: #5d4037;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Animated background particles */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .heart-particle {
+            background-color: #ff80ab;
+            opacity: 0.7;
+        }
+        
+        .choco-particle {
+            background-color: #6d4c41;
+            opacity: 0.6;
+        }
+        
+        .sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background-color: #fff;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 2;
+            box-shadow: 0 0 10px 2px #fff;
+        }
+        
+        /* Scene containers */
+        .scene {
+            display: none;
+            position: relative;
+            min-height: 100vh;
+            padding: 20px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 10;
+            overflow: hidden;
+        }
+        
+        .active-scene {
+            display: flex;
+        }
+        
+        /* Background styles for each scene */
+        .scene-1-bg {
+            background: linear-gradient(to bottom right, #ffd1dc, #8d6e63);
+        }
+        
+        .scene-2-bg {
+            background: linear-gradient(to bottom right, #ffcdd2, #a1887f);
+        }
+        
+        .scene-3-bg {
+            background: linear-gradient(to bottom right, #f8bbd0, #bcaaa4);
+        }
+        
+        .scene-4-bg {
+            background: linear-gradient(to bottom right, #f48fb1, #8d6e63);
+        }
+        
+        .scene-5-bg {
+            background: linear-gradient(to bottom right, #f06292, #795548);
+        }
+        
+        /* Header text */
+        .main-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #5d4037;
+            margin: 30px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 20;
+        }
+        
+        .anime-pop {
+            animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            opacity: 0;
+        }
+        
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            70% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        /* Character container */
+        .characters {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            margin: 40px 0;
+            position: relative;
+            z-index: 15;
+        }
+        
+        .character {
+            width: 180px;
+            height: 200px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .bear-body {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .milk-bear {
+            background-color: #fff8e1;
+            border: 4px solid #ffccbc;
+        }
+        
+        .mocha-bear {
+            background-color: #8d6e63;
+            border: 4px solid #5d4037;
+        }
+        
+        .bear-face {
+            width: 100px;
+            height: 100px;
+            position: relative;
+        }
+        
+        .bear-eye {
+            position: absolute;
+            width: 24px;
+            height: 32px;
+            background-color: #5d4037;
+            border-radius: 50%;
+            top: 30px;
+            animation: blink 3s infinite;
+        }
+        
+        .milk-eye {
+            left: 20px;
+        }
+        
+        .mocha-eye {
+            right: 20px;
+        }
+        
+        .bear-blush {
+            position: absolute;
+            width: 20px;
+            height: 10px;
+            background-color: #ffab91;
+            border-radius: 50%;
+            top: 55px;
+            opacity: 0.7;
+            animation: blush 4s infinite;
+        }
+        
+        .milk-blush {
+            left: 10px;
+        }
+        
+        .mocha-blush {
+            right: 10px;
+        }
+        
+        @keyframes blink {
+            0%, 45%, 55%, 100% { height: 32px; }
+            50% { height: 5px; }
+        }
+        
+        @keyframes blush {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.8; }
+        }
+        
+        /* Props */
+        .prop {
+            position: absolute;
+            z-index: 5;
+        }
+        
+        .heart-chocolate {
+            width: 50px;
+            height: 45px;
+            background-color: #6d4c41;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            transform: rotate(45deg);
+            top: 20px;
+            right: 15px;
+            box-shadow: inset -5px -5px 0px rgba(0, 0, 0, 0.1);
+        }
+        
+        .chocolate-box {
+            width: 60px;
+            height: 40px;
+            background-color: #d32f2f;
+            border-radius: 10px;
+            top: 15px;
+            left: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .rose {
+            width: 30px;
+            height: 40px;
+            background-color: #e91e63;
+            border-radius: 50% 50% 0 0;
+            position: absolute;
+            top: -20px;
+        }
+        
+        /* Buttons */
+        .buttons {
+            display: flex;
+            gap: 30px;
+            margin: 40px 0;
+            position: relative;
+            z-index: 20;
+        }
+        
+        .valentine-btn {
+            padding: 18px 40px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            font-family: 'Nunito', sans-serif;
+        }
+        
+        .yes-btn {
+            background: linear-gradient(to right, #ff80ab, #ff5252);
+            color: white;
+        }
+        
+        .no-btn {
+            background: linear-gradient(to right, #b0bec5, #78909c);
+            color: white;
+            position: absolute;
+        }
+        
+        .yes-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 20px rgba(255, 64, 129, 0.3);
+        }
+        
+        .yes-btn:active {
+            transform: translateY(-2px);
+        }
+        
+        /* No button escape animation */
+        .escape {
+            animation: escape 0.5s ease-out;
+        }
+        
+        @keyframes escape {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(100vw - 200px)); }
+        }
+        
+        /* Reaction bubble */
+        .reaction-bubble {
+            position: absolute;
+            background-color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 1.2rem;
+            top: -40px;
+            right: -10px;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            z-index: 30;
+            display: none;
+        }
+        
+        /* Celebration effects */
+        .confetti {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            z-index: 5;
+            pointer-events: none;
+        }
+        
+        .choco-confetti {
+            background-color: #6d4c41;
+        }
+        
+        .heart-confetti {
+            background-color: #ff80ab;
+            transform: rotate(45deg);
+        }
+        
+        /* Balloons */
+        .balloon {
+            position: absolute;
+            width: 60px;
+            height: 80px;
+            border-radius: 50%;
+            z-index: 3;
+            bottom: -100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.8rem;
+        }
+        
+        .balloon-string {
+            position: absolute;
+            width: 2px;
+            height: 100px;
+            background-color: rgba(255, 255, 255, 0.5);
+            bottom: -100px;
+        }
+        
+        /* Final scene */
+        .final-heart {
+            width: 200px;
+            height: 180px;
+            background-color: #d32f2f;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            transform: rotate(45deg);
+            margin: 40px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 15;
+        }
+        
+        .pulse-text {
+            animation: pulse 2s infinite;
+            font-size: 4rem;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Cursor trail */
+        .cursor-trail {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1000;
+            opacity: 0.7;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .main-text {
+                font-size: 2.5rem;
+            }
+            
+            .characters {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .character {
+                width: 150px;
+                height: 170px;
+            }
+            
+            .bear-body {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .valentine-btn {
+                padding: 15px 30px;
+                font-size: 1.5rem;
+            }
+            
+            .final-heart {
+                width: 150px;
+                height: 135px;
+            }
+            
+            .pulse-text {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .main-text {
+                font-size: 2rem;
+            }
+            
+            .buttons {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .no-btn {
+                position: relative;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Scene 1: Chocolate Dream Valentine Entry -->
+    <div class="scene active-scene scene-1-bg" id="scene1">
+        <h1 class="main-text anime-pop">Will you be my Valentine? 💕</h1>
+        
+        <div class="characters">
+            <div class="character">
+                <div class="bear-body milk-bear">
+                    <div class="bear-face">
+                        <div class="bear-eye milk-eye"></div>
+                        <div class="bear-eye mocha-eye"></div>
+                        <div class="bear-blush milk-blush"></div>
+                        <div class="bear-blush mocha-blush"></div>
+                    </div>
+                    <div class="prop heart-chocolate"></div>
+                </div>
+                <div class="prop-label">Milk Bear</div>
+            </div>
+            
+            <div class="character">
+                <div class="bear-body mocha-bear">
+                    <div class="bear-face">
+                        <div class="bear-eye milk-eye"></div>
+                        <div class="bear-eye mocha-eye"></div>
+                        <div class="bear-blush milk-blush"></div>
+                        <div class="bear-blush mocha-blush"></div>
+                    </div>
+                    <div class="prop chocolate-box">
+                        <div class="rose"></div>
+                    </div>
+                </div>
+                <div class="prop-label">Mocha Bear</div>
+            </div>
+        </div>
+        
+        <div class="buttons">
+            <button class="valentine-btn yes-btn" id="yesBtn1">
+                <i class="fas fa-cookie-bite"></i> YES
+            </button>
+            <button class="valentine-btn no-btn" id="noBtn1">
+                <i class="fas fa-heart-broken"></i> NO
+            </button>
+            <div class="reaction-bubble" id="reactionBubble">ehhh?!</div>
+        </div>
+    </div>
+    
+    <!-- Scene 2: YES Click – Chocolate Celebration -->
+    <div class="scene scene-2-bg" id="scene2">
+        <h1 class="main-text anime-pop">I knew you would say YES 🥰</h1>
+        
+        <div class="characters">
+            <div class="character">
+                <div class="bear-body milk-bear" style="transform: translateX(-30px);">
+                    <div class="bear-face">
+                        <div class="bear-eye milk-eye"></div>
+                        <div class="bear-eye mocha-eye"></div>
+                        <div class="bear-blush milk-blush"></div>
+                        <div class="bear-blush mocha-blush"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="character">
+                <div class="bear-body mocha-bear" style="transform: translateX(30px);">
+                    <div class="bear-face">
+                        <div class="bear-eye milk-eye"></div>
+                        <div class="bear-eye mocha-eye"></div>
+                        <div class="bear-blush milk-blush"></div>
+                        <div class="bear-blush mocha-blush"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <button class="valentine-btn yes-btn" id="nextBtn2" style="margin-top: 40px;">
+            Continue 💕
+        </button>
+    </div>
+    
+    <!-- Scene 3: Sweet Acceptance Moment -->
+    <div class="scene scene-3-bg" id="scene3">
+        <h1 class="main-text anime-pop">Thank you, kitty, for accepting me 💕</h1>
+        
+        <div class="characters">
+            <div class="character">
+                <div class="bear-body milk-bear">
+                    <div class="bear-face">
+                        <div class="bear-eye milk-eye"></div>
+                        <div class="bear-eye mocha-eye"></div>
+                        <div class="bear-blush milk-blush"></div>
+                        <div class="bear-blush mocha-blush"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <button class="valentine-btn yes-btn" id="nextBtn3" style="margin-top: 40px;">
+            Next 💞
+        </button>
+    </div>
+    
+    <!-- Scene 4: First Love – Anime Confession -->
+    <div class="scene scene-4-bg" id="scene4">
+        <h1 class="main-text anime-pop">Will you be my first love? 💗</h1>
+        
+        <div class="characters">
+            <div class="character">
+                <div class="bear-body milk-bear" style="width: 160px; height: 160px;">
+                    <div class="bear-face">
+                        <div class="bear-eye milk-eye"></div>
+                        <div class="bear-eye mocha-eye"></div>
+                        <div class="bear-blush milk-blush"></div>
+                        <div class="bear-blush mocha-blush"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="buttons">
+            <button class="valentine-btn yes-btn" id="yesBtn4">
+                <i class="fas fa-heart"></i> YES
+            </button>
+            <button class="valentine-btn no-btn" id="noBtn4">
+                <i class="fas fa-heart-broken"></i> NO
+            </button>
+        </div>
+    </div>
+    
+    <!-- Scene 5: Final Love Confession -->
+    <div class="scene scene-5-bg" id="scene5">
+        <h1 class="main-text anime-pop" id="finalText1">Thank you for finally accepting me, kitty ❤️</h1>
+        
+        <div class="characters">
+            <div class="final-heart">
+                <div style="transform: rotate(-45deg); color: white; font-size: 3rem;">
+                    <i class="fas fa-heart"></i>
+                </div>
+            </div>
+        </div>
+        
+        <h1 class="main-text pulse-text" id="finalText2" style="display: none;">I love you 💖✨</h1>
+        
+        <div class="characters" id="finalBears" style="display: none; margin-top: 40px;">
+            <div class="character">
+                <div class="bear-body milk-bear">
+                    <div class="bear-face">
+                        <div class="bear-eye milk-eye"></div>
+                        <div class="bear-eye mocha-eye"></div>
+                        <div class="bear-blush milk-blush"></div>
+                        <div class="bear-blush mocha-blush"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="character">
+                <div class="bear-body mocha-bear">
+                    <div class="bear-face">
+                        <div class="bear-eye milk-eye"></div>
+                        <div class="bear-eye mocha-eye"></div>
+                        <div class="bear-blush milk-blush"></div>
+                        <div class="bear-blush mocha-blush"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get scene elements
+            const scenes = document.querySelectorAll('.scene');
+            const scene1 = document.getElementById('scene1');
+            const scene2 = document.getElementById('scene2');
+            const scene3 = document.getElementById('scene3');
+            const scene4 = document.getElementById('scene4');
+            const scene5 = document.getElementById('scene5');
+            
+            // Get buttons
+            const yesBtn1 = document.getElementById('yesBtn1');
+            const noBtn1 = document.getElementById('noBtn1');
+            const reactionBubble = document.getElementById('reactionBubble');
+            const nextBtn2 = document.getElementById('nextBtn2');
+            const nextBtn3 = document.getElementById('nextBtn3');
+            const yesBtn4 = document.getElementById('yesBtn4');
+            const noBtn4 = document.getElementById('noBtn4');
+            const finalText1 = document.getElementById('finalText1');
+            const finalText2 = document.getElementById('finalText2');
+            const finalBears = document.getElementById('finalBears');
+            
+            // Create particles for the background
+            function createParticles() {
+                const particlesContainer = document.body;
+                
+                // Create heart particles
+                for (let i = 0; i < 30; i++) {
+                    const heart = document.createElement('div');
+                    heart.classList.add('particle', 'heart-particle');
+                    
+                    // Random size and position
+                    const size = Math.random() * 15 + 5;
+                    heart.style.width = `${size}px`;
+                    heart.style.height = `${size}px`;
+                    heart.style.left = `${Math.random() * 100}vw`;
+                    heart.style.top = `${Math.random() * 100}vh`;
+                    
+                    // Add animation
+                    heart.style.animation = `float ${Math.random() * 10 + 10}s linear infinite`;
+                    
+                    // Add to page
+                    particlesContainer.appendChild(heart);
+                    
+                    // Create CSS for floating animation
+                    const style = document.createElement('style');
+                    style.textContent = `
+                        @keyframes float {
+                            0% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+                            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                }
+                
+                // Create chocolate particles
+                for (let i = 0; i < 20; i++) {
+                    const choco = document.createElement('div');
+                    choco.classList.add('particle', 'choco-particle');
+                    
+                    // Random size and position
+                    const size = Math.random() * 12 + 3;
+                    choco.style.width = `${size}px`;
+                    choco.style.height = `${size}px`;
+                    choco.style.left = `${Math.random() * 100}vw`;
+                    choco.style.top = `${Math.random() * 100}vh`;
+                    
+                    // Add animation
+                    choco.style.animation = `float ${Math.random() * 15 + 15}s linear infinite`;
+                    
+                    // Add to page
+                    particlesContainer.appendChild(choco);
+                }
+                
+                // Create sparkles
+                for (let i = 0; i < 15; i++) {
+                    const sparkle = document.createElement('div');
+                    sparkle.classList.add('sparkle');
+                    
+                    // Random position
+                    sparkle.style.left = `${Math.random() * 100}vw`;
+                    sparkle.style.top = `${Math.random() * 100}vh`;
+                    
+                    // Add twinkling animation
+                    sparkle.style.animation = `twinkle ${Math.random() * 3 + 2}s infinite alternate`;
+                    
+                    // Add to page
+                    particlesContainer.appendChild(sparkle);
+                    
+                    // Create CSS for twinkling
+                    const style = document.createElement('style');
+                    style.textContent = `
+                        @keyframes twinkle {
+                            0% { opacity: 0.3; transform: scale(0.8); }
+                            100% { opacity: 1; transform: scale(1.2); }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                }
+            }
+            
+            // Create cursor trail
+            const trailElements = [];
+            const trailColors = ['#ff80ab', '#6d4c41', '#ffccbc'];
+            let trailCounter = 0;
+            
+            document.addEventListener('mousemove', function(e) {
+                trailCounter++;
+                
+                if (trailCounter % 5 === 0) {
+                    const trail = document.createElement('div');
+                    trail.classList.add('cursor-trail');
+                    
+                    // Random color from palette
+                    const colorIndex = Math.floor(Math.random() * trailColors.length);
+                    trail.style.backgroundColor = trailColors[colorIndex];
+                    
+                    // Random size
+                    const size = Math.random() * 10 + 10;
+                    trail.style.width = `${size}px`;
+                    trail.style.height = `${size}px`;
+                    
+                    // Position at cursor
+                    trail.style.left = `${e.pageX - size/2}px`;
+                    trail.style.top = `${e.pageY - size/2}px`;
+                    
+                    // Add to page
+                    document.body.appendChild(trail);
+                    trailElements.push(trail);
+                    
+                    // Remove after animation
+                    setTimeout(() => {
+                        trail.remove();
+                        trailElements.shift();
+                    }, 1000);
+                }
+            });
+            
+            // Scene switching function
+            function switchScene(currentScene, nextScene) {
+                currentScene.classList.remove('active-scene');
+                nextScene.classList.add('active-scene');
+                
+                // Add pop animation to text in new scene
+                const mainText = nextScene.querySelector('.main-text');
+                if (mainText) {
+                    mainText.classList.remove('anime-pop');
+                    void mainText.offsetWidth; // Trigger reflow
+                    mainText.classList.add('anime-pop');
+                }
+                
+                // Create celebration effects for certain scenes
+                if (nextScene.id === 'scene2') {
+                    createConfetti();
+                } else if (nextScene.id === 'scene3') {
+                    createBalloons();
+                } else if (nextScene.id === 'scene5') {
+                    // Show final messages with delay
+                    setTimeout(() => {
+                        finalText1.style.display = 'none';
+                        finalText2.style.display = 'block';
+                        
+                        setTimeout(() => {
+                            finalBears.style.display = 'flex';
+                        }, 1000);
+                    }, 3000);
+                }
+            }
+            
+            // Create confetti for celebration
+            function createConfetti() {
+                const scene = document.getElementById('scene2');
+                
+                for (let i = 0; i < 100; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.classList.add('confetti');
+                    
+                    // Randomly choose between heart and chocolate confetti
+                    if (Math.random() > 0.5) {
+                        confetti.classList.add('heart-confetti');
+                        confetti.style.backgroundColor = '#ff80ab';
+                    } else {
+                        confetti.classList.add('choco-confetti');
+                        confetti.style.backgroundColor = '#6d4c41';
+                    }
+                    
+                    // Random position
+                    confetti.style.left = `${Math.random() * 100}vw`;
+                    confetti.style.top = `${Math.random() * 100}vh`;
+                    
+                    // Random size
+                    const size = Math.random() * 15 + 5;
+                    confetti.style.width = `${size}px`;
+                    confetti.style.height = `${size}px`;
+                    
+                    // Add falling animation
+                    const duration = Math.random() * 3 + 2;
+                    confetti.style.animation = `fall ${duration}s linear forwards`;
+                    
+                    // Add to scene
+                    scene.appendChild(confetti);
+                    
+                    // Remove after animation
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, duration * 1000);
+                    
+                    // Create CSS for falling animation
+                    const style = document.createElement('style');
+                    style.textContent = `
+                        @keyframes fall {
+                            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+                            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                }
+            }
+            
+            // Create balloons for scene 3
+            function createBalloons() {
+                const scene = document.getElementById('scene3');
+                const colors = ['#ff80ab', '#ff5252', '#d32f2f', '#6d4c41', '#ffccbc'];
+                
+                for (let i = 0; i < 8; i++) {
+                    // Create balloon
+                    const balloon = document.createElement('div');
+                    balloon.classList.add('balloon');
+                    
+                    // Random color
+                    const colorIndex = Math.floor(Math.random() * colors.length);
+                    balloon.style.backgroundColor = colors[colorIndex];
+                    
+                    // Random horizontal position
+                    const leftPos = Math.random() * 80 + 10;
+                    balloon.style.left = `${leftPos}vw`;
+                    
+                    // Add chocolate heart icon
+                    balloon.innerHTML = '🍫';
+                    
+                    // Add floating animation
+                    const duration = Math.random() * 10 + 15;
+                    balloon.style.animation = `floatUp ${duration}s linear forwards`;
+                    
+                    // Add to scene
+                    scene.appendChild(balloon);
+                    
+                    // Create string
+                    const string = document.createElement('div');
+                    string.classList.add('balloon-string');
+                    string.style.left = `${parseFloat(balloon.style.left) + 30}px`;
+                    string.style.animation = `floatUp ${duration}s linear forwards`;
+                    scene.appendChild(string);
+                    
+                    // Create CSS for floating up animation
+                    const style = document.createElement('style');
+                    style.textContent = `
+                        @keyframes floatUp {
+                            0% { bottom: -100px; opacity: 1; }
+                            100% { bottom: 100vh; opacity: 0; }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                    
+                    // Remove after animation
+                    setTimeout(() => {
+                        balloon.remove();
+                        string.remove();
+                    }, duration * 1000);
+                }
+            }
+            
+            // NO button interaction - escape animation
+            noBtn1.addEventListener('mouseover', function() {
+                // Show reaction bubble
+                reactionBubble.style.display = 'block';
+                
+                // Move button randomly
+                const x = Math.random() * (window.innerWidth - 200);
+                const y = Math.random() * (window.innerHeight - 100);
+                
+                noBtn1.style.left = `${x}px`;
+                noBtn1.style.top = `${y}px`;
+                
+                // Hide bubble after a moment
+                setTimeout(() => {
+                    reactionBubble.style.display = 'none';
+                }, 1000);
+            });
+            
+            // Second NO button interaction
+            noBtn4.addEventListener('mouseover', function() {
+                // Move button faster and more dramatically
+                const x = Math.random() * (window.innerWidth - 200);
+                const y = Math.random() * (window.innerHeight - 100);
+                
+                noBtn4.style.transition = 'all 0.2s';
+                noBtn4.style.left = `${x}px`;
+                noBtn4.style.top = `${y}px`;
+            });
+            
+            // YES button interactions
+            yesBtn1.addEventListener('click', function() {
+                switchScene(scene1, scene2);
+            });
+            
+            nextBtn2.addEventListener('click', function() {
+                switchScene(scene2, scene3);
+            });
+            
+            nextBtn3.addEventListener('click', function() {
+                switchScene(scene3, scene4);
+            });
+            
+            yesBtn4.addEventListener('click', function() {
+                // Make YES button grow with sparkles
+                yesBtn4.style.transform = 'scale(1.5)';
+                yesBtn4.style.transition = 'transform 0.5s';
+                
+                // Add sparkles
+                for (let i = 0; i < 20; i++) {
+                    const sparkle = document.createElement('div');
+                    sparkle.classList.add('sparkle');
+                    
+                    // Position around button
+                    const angle = Math.random() * Math.PI * 2;
+                    const distance = Math.random() * 100 + 50;
+                    const x = yesBtn4.getBoundingClientRect().left + yesBtn4.offsetWidth/2 + Math.cos(angle) * distance;
+                    const y = yesBtn4.getBoundingClientRect().top + yesBtn4.offsetHeight/2 + Math.sin(angle) * distance;
+                    
+                    sparkle.style.left = `${x}px`;
+                    sparkle.style.top = `${y}px`;
+                    
+                    // Add to page
+                    document.body.appendChild(sparkle);
+                    
+                    // Remove after animation
+                    setTimeout(() => {
+                        sparkle.remove();
+                    }, 1000);
+                }
+                
+                // Switch to final scene after delay
+                setTimeout(() => {
+                    switchScene(scene4, scene5);
+                }, 1500);
+            });
+            
+            // Initialize the experience
+            createParticles();
+            
+            // Make Milk and Mocha bears gently sway
+            const bearBodies = document.querySelectorAll('.bear-body');
+            bearBodies.forEach((bear, index) => {
+                bear.style.animation = `sway ${3 + index * 0.5}s ease-in-out infinite alternate`;
+            });
+            
+            // Add CSS for sway animation
+            const swayStyle = document.createElement('style');
+            swayStyle.textContent = `
+                @keyframes sway {
+                    0% { transform: translateY(0) rotate(-2deg); }
+                    100% { transform: translateY(-10px) rotate(2deg); }
+                }
+            `;
+            document.head.appendChild(swayStyle);
+            
+            // Add breathing animation to stickers/elements
+            const props = document.querySelectorAll('.prop');
+            props.forEach((prop, index) => {
+                prop.style.animation = `breathe ${4 + index * 0.5}s ease-in-out infinite alternate`;
+            });
+            
+            // Add CSS for breathe animation
+            const breatheStyle = document.createElement('style');
+            breatheStyle.textContent = `
+                @keyframes breathe {
+                    0% { transform: scale(1); }
+                    100% { transform: scale(1.1); }
+                }
+            `;
+            document.head.appendChild(breatheStyle);
+        });
+    </script>
+</body>
+</html>
